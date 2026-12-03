@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: rtk
+  description: "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies"
+  annotations:
+    github.com/project-slug: HomeserveFR/rtk
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/other
+  system: rtk
