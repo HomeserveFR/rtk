@@ -30,11 +30,16 @@ Upstream release `vX.Y.Z` is then `refs/upstream-tags/vX.Y.Z` locally.
 Sync onto an upstream **release tag**, never onto `develop` or an
 unreleased `master`.
 
-Do not start a sync while a release-please pull request is open on
-`homeserve/main`: merge or close it first. After the v1.0.1 sync, the
-release branch left open could no longer be updated (the `commit-message`
-ruleset refused it because of the upstream history) and had to be deleted:
-see [Recovering a stale release-please branch](#recovering-a-stale-release-please-branch).
+Before starting a sync, make sure no
+`release-please--branches--homeserve/main--components--rtk` branch exists.
+The repository does not delete merged head branches
+(`delete_branch_on_merge: false`), so this branch outlives every release
+pull request. After a sync, release-please tries to update it with the
+whole upstream history, and the `commit-message` ruleset refuses that push:
+the `release-please` job of the CD workflow fails with `Error updating ref`
+(seen after the v1.0.1 and v1.3.0 syncs). If its release pull request is
+still open, merge or close it first, then delete the branch: see
+[Recovering a stale release-please branch](#recovering-a-stale-release-please-branch).
 
 1. Create a Jira ticket, then a branch from `homeserve/main`:
 
@@ -182,7 +187,16 @@ Each archive contains `rtk` (or `rtk.exe`), `LICENSE` and `LICENSE-ENGINE`.
 ## Recovering a stale release-please branch
 
 If a `release-please--branches--homeserve/main--components--rtk` branch is
-left over from a failed run, delete it:
+left over (its release pull request merged or closed, or a failed run),
+check that it holds nothing `homeserve/main` lacks, delete it, then re-run
+the failed `release-please` job of the CD workflow:
+
+```bash
+gh api "repos/HomeserveFR/rtk/compare/homeserve%2Fmain...release-please--branches--homeserve%2Fmain--components--rtk" \
+  --jq .ahead_by   # must be 0
+```
+
+Then:
 
 ```bash
 gh api -X DELETE \
