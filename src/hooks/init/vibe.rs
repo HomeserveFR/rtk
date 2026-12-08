@@ -210,9 +210,7 @@ description = "Rewrite bash commands through rtk to save tokens."
 /// Tradeoff: matches the exact spacing `name = "rtk-rewrite"`. A reformatted
 /// file (`name="rtk-rewrite"` or extra whitespace) would defeat idempotency
 /// and cause a duplicate append on re-install. Acceptable because our own
-/// installer only ever writes the canonical spacing, and the alternative
-/// (parse-serialize round-trip via toml_edit) would clobber user comments
-/// and formatting in the file.
+/// installer only ever writes the canonical spacing.
 fn vibe_hooks_toml_has_rtk(content: &str) -> bool {
     let needle = format!(r#"name = "{VIBE_HOOK_NAME}""#);
     content.contains(&needle)
@@ -353,6 +351,20 @@ fn strip_vibe_rtk_entry(content: &str) -> Option<String> {
         out.push('\n');
     }
     Some(out)
+}
+
+/// Returns true if Vibe CLI RTK hook is configured.
+pub fn is_configured() -> bool {
+    let Ok(vibe_dir) = resolve_vibe_dir() else {
+        return false;
+    };
+    let hooks_path = vibe_dir.join(VIBE_HOOKS_FILE);
+    if let Ok(content) = fs::read_to_string(&hooks_path)
+        && vibe_hooks_toml_has_rtk(&content)
+    {
+        return true;
+    }
+    false
 }
 
 #[cfg(test)]
