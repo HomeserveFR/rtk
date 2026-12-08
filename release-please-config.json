@@ -1,5 +1,5 @@
 {
-  "last-release-sha": "f5e95810100c7aad01191815411f4bb067347496",
+  "last-release-sha": "f23685dd993335b25b967fd101d1240b575fc294",
   "packages": {
     ".": {
       "release-type": "rust",
