@@ -2,8 +2,9 @@
 
 This fork (`HomeserveFR/rtk`) is a mirror of the upstream `rtk-ai/rtk`,
 maintained for Homeserve security compliance. The branch `homeserve/main`
-carries an upstream release tag plus the Homeserve layer (CI on self-hosted
-runners, SonarQube, release workflow, `install.sh`, Homebrew formula).
+carries an upstream release tag plus the Homeserve layer (CI targeting
+`homeserve/main`, SonarQube, release workflow, `install.sh`, Homebrew
+formula).
 
 Sync is **manual**: there is no scheduled automation. Every sync goes through
 a pull request to `homeserve/main`, so the full CI (fmt, clippy, tests on
@@ -28,6 +29,12 @@ Upstream release `vX.Y.Z` is then `refs/upstream-tags/vX.Y.Z` locally.
 
 Sync onto an upstream **release tag**, never onto `develop` or an
 unreleased `master`.
+
+Do not start a sync while a release-please pull request is open on
+`homeserve/main`: merge or close it first. After the v1.0.1 sync, the
+release branch left open could no longer be updated (the `commit-message`
+ruleset refused it because of the upstream history) and had to be deleted:
+see [Recovering a stale release-please branch](#recovering-a-stale-release-please-branch).
 
 1. Create a Jira ticket, then a branch from `homeserve/main`:
 
@@ -96,14 +103,15 @@ unreleased `master`.
 
 The org ruleset `commit-message` checks every pushed commit. Some upstream
 commits do not match it (merge commits like `Merge upstream/develop into
-...`, `fmt:` or `bench:` subjects). Pushing the sync branch therefore needs
-an actor on the ruleset bypass list (organization admin).
+...`, `fmt:` or `bench:` subjects). Pushing the sync branch, and merging its
+pull request, therefore need an actor on the ruleset bypass list
+(organization admin).
 
 ### Conflict points: keep the Homeserve version
 
 | File | Homeserve change |
 |---|---|
-| `.github/workflows/ci.yml` | `homeserve/main` in `pull_request.branches` |
+| `.github/workflows/ci.yml` | `homeserve/main` in `pull_request.branches`; the `install.sh tests` step guarded to `rtk-ai/rtk` (`scripts/test-install.sh` tests upstream's `install.sh`) |
 | `.github/workflows/cd.yml` | release-please in manifest mode (no `release-type` input), `GITHUB_TOKEN`; no develop pre-release path |
 | `.github/workflows/release.yml` | 4 targets only (macOS x2, Linux musl, Windows), `LICENSE` + `LICENSE-ENGINE` in every archive, formula committed to `homeserve/main` |
 | `.github/workflows/sonarqube.yml` | Homeserve only (not upstream); the coverage run skips the two `isolate_rtk_test` cases that llvm-cov instrumentation breaks |
@@ -111,7 +119,7 @@ an actor on the ruleset bypass list (organization admin).
 | `.github/dependabot.yml` | `target-branch: "homeserve/main"` |
 | `release-please-config.json` | top-level `last-release-sha` |
 | `.release-please-manifest.json`, `CHANGELOG.md` | mirror release line |
-| `install.sh` | `HomeserveFR/rtk`, Windows zip support, no `RTK_EDITION` (no `rtk-oss` assets) |
+| `install.sh` | `HomeserveFR/rtk`, Windows zip support, no `RTK_EDITION` (no `rtk-oss` assets). Keep the whole Homeserve file; `scripts/test-install.sh` stays upstream's and does not run here |
 | `Formula/rtk.rb` | Homeserve tap URLs |
 | `README.md` | Installation and "What You Install" sections |
 | `Cargo.toml` | `repository` field |
@@ -142,6 +150,7 @@ each sync release name the upstream version it is built from.
 |---|---|
 | 1.0.0, 1.0.1 | v0.43.0 |
 | 1.1.0 | v1.0.1 |
+| 1.3.0 | v1.3.0 |
 
 ## Releasing after a sync
 
