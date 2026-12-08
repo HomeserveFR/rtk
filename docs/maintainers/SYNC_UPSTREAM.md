@@ -2,8 +2,9 @@
 
 This fork (`HomeserveFR/rtk`) is a mirror of the upstream `rtk-ai/rtk`,
 maintained for Homeserve security compliance. The branch `homeserve/main`
-carries an upstream release tag plus the Homeserve layer (CI on self-hosted
-runners, SonarQube, release workflow, `install.sh`, Homebrew formula).
+carries an upstream release tag plus the Homeserve layer (CI targeting
+`homeserve/main`, SonarQube, release workflow, `install.sh`, Homebrew
+formula).
 
 Sync is **manual**: there is no scheduled automation. Every sync goes through
 a pull request to `homeserve/main`, so the full CI (fmt, clippy, tests on
@@ -142,6 +143,7 @@ each sync release name the upstream version it is built from.
 |---|---|
 | 1.0.0, 1.0.1 | v0.43.0 |
 | 1.1.0 | v1.0.1 |
+| 1.3.0 | v1.3.0 |
 
 ## Releasing after a sync
 
