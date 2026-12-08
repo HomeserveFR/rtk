@@ -30,6 +30,12 @@ Upstream release `vX.Y.Z` is then `refs/upstream-tags/vX.Y.Z` locally.
 Sync onto an upstream **release tag**, never onto `develop` or an
 unreleased `master`.
 
+Do not start a sync while a release-please pull request is open on
+`homeserve/main`: merge or close it first. After the v1.0.1 sync, the
+release branch left open could no longer be updated (the `commit-message`
+ruleset refused it because of the upstream history) and had to be deleted:
+see [Recovering a stale release-please branch](#recovering-a-stale-release-please-branch).
+
 1. Create a Jira ticket, then a branch from `homeserve/main`:
 
    ```bash
@@ -97,8 +103,9 @@ unreleased `master`.
 
 The org ruleset `commit-message` checks every pushed commit. Some upstream
 commits do not match it (merge commits like `Merge upstream/develop into
-...`, `fmt:` or `bench:` subjects). Pushing the sync branch therefore needs
-an actor on the ruleset bypass list (organization admin).
+...`, `fmt:` or `bench:` subjects). Pushing the sync branch, and merging its
+pull request, therefore need an actor on the ruleset bypass list
+(organization admin).
 
 ### Conflict points: keep the Homeserve version
 
