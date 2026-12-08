@@ -8,25 +8,25 @@
 class Rtk < Formula
   desc "High-performance CLI proxy to minimize LLM token consumption"
   homepage "https://github.com/HomeserveFR/rtk"
-  version "1.1.0"
+  version "1.3.0"
   license all_of: ["Apache-2.0", "BUSL-1.1"]
 
   on_macos do
     on_intel do
       url "https://github.com/HomeserveFR/rtk/releases/download/v#{version}/rtk-x86_64-apple-darwin.tar.gz"
-      sha256 "4fc56247bf4174ac598d828cae9385418dca167ffab0c941c688f381ae62bec2"
+      sha256 "4768e56ab30c38be0bf486555daad9da3a57e3639a3b2598782f7e66b159e0ba"
     end
 
     on_arm do
       url "https://github.com/HomeserveFR/rtk/releases/download/v#{version}/rtk-aarch64-apple-darwin.tar.gz"
-      sha256 "74ad4f769843d6ab75419c9f670998c50ae75e5eeae4c837f86081fe62168440"
+      sha256 "3d3b21267708c6ebb3bf39a212abfa4b5c4708f1a3876a6e6d0507f26c870b65"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/HomeserveFR/rtk/releases/download/v#{version}/rtk-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "9c2fe46e1dca7b788e6a6bbe1e7096091ebcabe74239d219a3304400e7005858"
+      sha256 "f7ed459ed418bcf8c69ac744f6c1962054a5fc22813e9dafd02710e74a2929ee"
     end
   end
 
