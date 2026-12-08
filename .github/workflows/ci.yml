@@ -155,6 +155,10 @@ jobs:
       # install.sh end to end against a fake release. On Windows this runs under
       # Git Bash and installs the rtk.exe the step above built.
       - name: install.sh tests
+        # Homeserve: upstream-only. scripts/test-install.sh checks upstream's
+        # install.sh (its structure, rtk-ai/rtk download URLs); the mirror ships
+        # its own install.sh.
+        if: github.repository == 'rtk-ai/rtk'
         shell: bash
         run: |
           if [ "$RUNNER_OS" = Windows ]; then

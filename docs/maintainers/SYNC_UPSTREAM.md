@@ -111,7 +111,7 @@ pull request, therefore need an actor on the ruleset bypass list
 
 | File | Homeserve change |
 |---|---|
-| `.github/workflows/ci.yml` | `homeserve/main` in `pull_request.branches` |
+| `.github/workflows/ci.yml` | `homeserve/main` in `pull_request.branches`; the `install.sh tests` step guarded to `rtk-ai/rtk` (`scripts/test-install.sh` tests upstream's `install.sh`) |
 | `.github/workflows/cd.yml` | release-please in manifest mode (no `release-type` input), `GITHUB_TOKEN`; no develop pre-release path |
 | `.github/workflows/release.yml` | 4 targets only (macOS x2, Linux musl, Windows), `LICENSE` + `LICENSE-ENGINE` in every archive, formula committed to `homeserve/main` |
 | `.github/workflows/sonarqube.yml` | Homeserve only (not upstream); the coverage run skips the two `isolate_rtk_test` cases that llvm-cov instrumentation breaks |
@@ -119,7 +119,7 @@ pull request, therefore need an actor on the ruleset bypass list
 | `.github/dependabot.yml` | `target-branch: "homeserve/main"` |
 | `release-please-config.json` | top-level `last-release-sha` |
 | `.release-please-manifest.json`, `CHANGELOG.md` | mirror release line |
-| `install.sh` | `HomeserveFR/rtk`, Windows zip support, no `RTK_EDITION` (no `rtk-oss` assets) |
+| `install.sh` | `HomeserveFR/rtk`, Windows zip support, no `RTK_EDITION` (no `rtk-oss` assets). Keep the whole Homeserve file; `scripts/test-install.sh` stays upstream's and does not run here |
 | `Formula/rtk.rb` | Homeserve tap URLs |
 | `README.md` | Installation and "What You Install" sections |
 | `Cargo.toml` | `repository` field |
